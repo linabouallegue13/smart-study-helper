@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainBuddy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/flashcards.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>BrainBuddy</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#upload">Upload</a></li>
+                        <li><a href="#results">Results</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Lina's AI-Powered Study Assistant</h1>
+            <p>Upload your lecture notes and let our AI summarize content, generate quizzes, and create flashcards automatically.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large" onclick="document.querySelector('#upload').scrollIntoView({ behavior: 'smooth' })">
+                    <i class="fas fa-rocket"></i> Get Started
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Our AI-powered platform transforms your study materials into powerful tools</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <h3>Upload Notes</h3>
+                    <p>Upload your lecture notes in PDF or TXT format.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>AI Summarization</h3>
+                    <p>Concise summaries with highlighted key points.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>Generate Quizzes</h3>
+                    <p>Create quizzes and flashcards from your notes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3>Flashcards</h3>
+                    <p>Interactive flashcards with spaced repetition.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="upload">
+        <div class="container">
+            <div class="section-title">
+                <h2>Upload Your Notes</h2>
+                <p>Start by uploading your lecture materials</p>
+            </div>
+
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text">
+                        <h3>Drag & Drop your files here</h3>
+                        <p>or click to browse files</p>
+                    </div>
+                    <button class="btn btn-primary" id="browseButton">
+                        <i class="fas fa-folder-open"></i> Choose Files
+                    </button>
+                </div>
+
+                <div class="file-types">
+                    <div class="file-type">PDF</div>
+                    <div class="file-type">TXT</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>AI-Generated Results</h2>
+                <p>Your notes transformed by AI</p>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="summary">Summary</div>
+                <div class="tab" data-tab="quiz">Quiz</div>
+                <div class="tab" data-tab="flashcards">Flashcards</div>
+                <div class="tab" data-tab="qa">Q&A</div>
+            </div>
+
+            <div class="tab-content active" id="summary">
+                <h3>Summary</h3>
+                <div class="summary-content" id="summaryContent"></div>
+            </div>
+
+            <div class="tab-content" id="quiz">
+                <h3>Quiz</h3>
+                <div class="quiz-content" id="quizContent"></div>
+            </div>
+
+            <div class="tab-content" id="flashcards">
+                <h3>Flashcards</h3>
+                <div class="flashcards-content" id="flashcardsContent"></div>
+            </div>
+
+            <div class="tab-content" id="qa">
+                <h3>Ask a Question</h3>
+
+                <div class="ask-question">
+                    <input type="text" placeholder="Ask a question about your notes..." id="questionInput">
+                    <button class="btn btn-primary" id="askButton">
+                        <i class="fas fa-paper-plane"></i> Ask
+                    </button>
+                </div>
+
+                <div class="qa-content" id="qaContent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BrainBuddy</h3>
+                    <p>Your AI study assistant.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Links</h3>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#upload">Upload</a></li>
+                        <li><a href="#results">Results</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="mailto:support@brainbuddy.com">support@brainbuddy.com</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Feedback</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>© 2023 BrainBuddy.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- IMPORTANT: script loaded only ONCE -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
