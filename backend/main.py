@@ -26,25 +26,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ---------------------------------------------------
-# Load Study Router
-# ---------------------------------------------------
-try:
-    from routers.study import router, process_upload_file
-    app.include_router(router)
-    logger.info("✔ Study router loaded successfully")
-except Exception as e:
-    logger.error(f"❌ Failed to load study router: {e}")
+from routers.upload import router as upload_router
+from routers.quiz import router as quiz_router
+from routers.flashcards import router as flashcards_router
+from routers.qa import router as qa_router
 
-# ---------------------------------------------------
-# Root (Test Route)
-# ---------------------------------------------------
-@app.get("/")
-async def root():
-    return {
-        "message": "Smart Study Helper API",
-        "status": "active"
-    }
+app.include_router(upload_router)
+app.include_router(quiz_router)
+app.include_router(flashcards_router)
+app.include_router(qa_router)
+
+logger.info("✔ All specialized routers loaded successfully")
 
 # ---------------------------------------------------
 # Legacy Upload Route (/upload/)
